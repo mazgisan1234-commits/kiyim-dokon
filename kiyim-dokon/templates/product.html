@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ product['name'] }} — KIYIM.UZ{% endblock %}
+{% block content %}
+<section class="product-detail">
+  <div class="product-image" style="background-image:url('{{ product['image_url'] }}')"></div>
+  <div class="product-info">
+    <h1>{{ product['name'] }}</h1>
+    <p class="look-price">{{ '{:,}'.format(product['price']) }} soʻm</p>
+    <p class="tag-label">Oʻlchamlar: {{ product['size'] }}</p>
+    <p class="description">{{ product['description'] }}</p>
+    <form method="POST" action="{{ url_for('add_to_cart', product_id=product['id']) }}">
+      <button type="submit" class="btn-primary">Savatga qoʻshish</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

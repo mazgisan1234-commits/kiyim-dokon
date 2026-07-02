@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Savat — KIYIM.UZ{% endblock %}
+{% block content %}
+<section class="cart-page">
+  <h1>Savat</h1>
+  {% if items %}
+    <table class="cart-table">
+      {% for it in items %}
+      <tr>
+        <td class="cart-thumb" style="background-image:url('{{ it.product['image_url'] }}')"></td>
+        <td>
+          <p class="cart-item-name">{{ it.product['name'] }}</p>
+          <p class="tag-label">{{ it.qty }} dona</p>
+        </td>
+        <td class="cart-item-price">{{ '{:,}'.format(it.subtotal) }} soʻm</td>
+        <td>
+          <form method="POST" action="{{ url_for('remove_from_cart', product_id=it.product['id']) }}">
+            <button type="submit" class="btn-remove">olib tashlash</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+    <div class="cart-total">
+      <span>Jami:</span>
+      <strong>{{ '{:,}'.format(total) }} soʻm</strong>
+    </div>
+    <a href="{{ url_for('checkout') }}" class="btn-primary">Buyurtma berish</a>
+  {% else %}
+    <p>Savat boʻsh. <a href="{{ url_for('index') }}">Katalogga qaytish</a></p>
+  {% endif %}
+</section>
+{% endblock %}

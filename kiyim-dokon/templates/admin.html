@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Admin panel{% endblock %}
+{% block content %}
+<section class="checkout-page">
+  <h1>Yangi mahsulot qoʻshish</h1>
+  <form method="POST" action="{{ url_for('admin_add_product') }}" class="checkout-form">
+    <label>Nomi <input type="text" name="name" required></label>
+    <label>Tavsif <textarea name="description"></textarea></label>
+    <label>Narxi (soʻm) <input type="number" name="price" required></label>
+    <label>Oʻlchamlar (masalan S/M/L) <input type="text" name="size"></label>
+    <label>Rasm URL <input type="text" name="image_url" placeholder="https://..."></label>
+    <button type="submit" class="btn-primary">Qoʻshish</button>
+  </form>
+
+  <h2 style="margin-top:3rem">Mavjud mahsulotlar</h2>
+  <table class="cart-table">
+    {% for p in products %}
+    <tr>
+      <td class="cart-thumb" style="background-image:url('{{ p['image_url'] }}')"></td>
+      <td>{{ p['name'] }}</td>
+      <td>{{ '{:,}'.format(p['price']) }} soʻm</td>
+    </tr>
+    {% endfor %}
+  </table>
+</section>
+{% endblock %}

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}KIYIM.UZ{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="site-header">
+  <a href="{{ url_for('index') }}" class="brand">KIYIM<span>.UZ</span></a>
+  <nav class="main-nav">
+    <a href="{{ url_for('index') }}">Katalog</a>
+    <a href="{{ url_for('cart_view') }}" class="cart-link">
+      Savat
+      {% set cart = session.get('cart', {}) %}
+      {% if cart %}<span class="cart-count">{{ cart.values() | sum }}</span>{% endif %}
+    </a>
+  </nav>
+</header>
+
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <div class="flash">
+      {% for m in messages %}<p>{{ m }}</p>{% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<main>
+{% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <p>© {{ 2026 }} KIYIM.UZ — mustaqil onlayn doʻkon loyihasi</p>
+</footer>
+</body>
+</html>

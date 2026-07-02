@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Buyurtma — KIYIM.UZ{% endblock %}
+{% block content %}
+<section class="checkout-page">
+  <h1>Buyurtmani rasmiylashtirish</h1>
+
+  <div class="checkout-summary">
+    {% for it in items %}
+      <p>{{ it.product['name'] }} × {{ it.qty }} — {{ '{:,}'.format(it.subtotal) }} soʻm</p>
+    {% endfor %}
+    <div class="cart-total"><span>Jami:</span><strong>{{ '{:,}'.format(total) }} soʻm</strong></div>
+  </div>
+
+  <form method="POST" class="checkout-form">
+    <label>Ism-familiya
+      <input type="text" name="name" required>
+    </label>
+    <label>Telefon raqam
+      <input type="tel" name="phone" placeholder="+998 90 123 45 67" required>
+    </label>
+    <label>Yetkazib berish manzili
+      <textarea name="address" required></textarea>
+    </label>
+
+    <fieldset class="payment-choice">
+      <legend>Toʻlov usuli</legend>
+      <label class="radio-card">
+        <input type="radio" name="payment_method" value="click" required>
+        Click
+      </label>
+      <label class="radio-card">
+        <input type="radio" name="payment_method" value="payme">
+        Payme
+      </label>
+    </fieldset>
+
+    <button type="submit" class="btn-primary">Buyurtmani tasdiqlash</button>
+  </form>
+</section>
+{% endblock %}

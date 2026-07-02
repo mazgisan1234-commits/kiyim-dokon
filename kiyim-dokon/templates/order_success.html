@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Buyurtma qabul qilindi{% endblock %}
+{% block content %}
+<section class="success-page">
+  <p class="hero-eyebrow">Buyurtma raqami: {{ order_id }}</p>
+  <h1>Rahmat! Buyurtmangiz qabul qilindi.</h1>
+
+  {% if pay_url %}
+    <p>To'lovni yakunlash uchun quyidagi tugmani bosing:</p>
+    <a href="{{ pay_url }}" class="btn-primary">{{ payment_method | capitalize }} orqali toʻlash</a>
+  {% else %}
+    <p class="tag-label">
+      {{ payment_method | capitalize }} toʻlov tizimi hali sozlanmagan
+      (.env faylida CLICK_/PAYME_ maʼlumotlarini kiriting).
+      Hozircha buyurtma "kutilmoqda" holatida saqlandi, operator siz bilan bogʻlanadi.
+    </p>
+  {% endif %}
+
+  <a href="{{ url_for('index') }}" class="btn-secondary">Katalogga qaytish</a>
+</section>
+{% endblock %}

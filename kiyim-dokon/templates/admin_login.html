@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Admin kirish{% endblock %}
+{% block content %}
+<section class="checkout-page">
+  <h1>Admin panel</h1>
+  <form method="POST" class="checkout-form">
+    <label>Parol
+      <input type="password" name="password" required>
+    </label>
+    <button type="submit" class="btn-primary">Kirish</button>
+  </form>
+</section>
+{% endblock %}
